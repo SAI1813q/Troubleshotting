@@ -1,6 +1,6 @@
 # Network Troubleshooting Labs
 
-A collection of hands-on Cisco Packet Tracer troubleshooting exercises. Each lab documents the observed symptoms, diagnostic commands, evidence, root cause, configuration correction, and verification.
+A collection of hands-on Cisco Packet Tracer troubleshooting exercises. Each write-up documents observed symptoms, diagnostic commands, evidence, root cause, correction and verification. All four lab guides are listed below.
 
 ## Labs
 
@@ -8,29 +8,30 @@ A collection of hands-on Cisco Packet Tracer troubleshooting exercises. Each lab
 
 [Open the OSPF lab](./OSPF/README.md)
 
-Five-router OSPF environment covering:
-- OSPF network-type mismatch on a point-to-point transit link.
-- Hello and Dead timer mismatch preventing neighbor adjacency.
-- Static default-route configuration and OSPF default-route origination.
-- Verification of learned routes, OSPF neighbor states, syslog transitions, and the link-state database.
-- End-to-end ping and traceroute testing to an external destination.
+Five-router OSPF troubleshooting covering network-type mismatch, Hello/Dead timer mismatch, default-route origination, neighbor and LSDB verification, and end-to-end ping/traceroute testing.
 
-### 2. Inter-VLAN Routing Troubleshooting
+### 2. OSPF Multi-Area Troubleshooting
+
+[Open the OSPF Area lab](./OSPF%20AREA/README.md)
+
+Multi-area troubleshooting covering missing loopback advertisement, an administratively down interface, a passive-interface adjacency issue, an area mismatch and incorrect inter-area summary placement.
+
+### 3. Inter-VLAN Routing Troubleshooting
 
 [Open the Inter-VLAN lab](./INTER%20VLAN/README.md)
 
-Two-network switching and router-on-a-stick troubleshooting covering:
-- Incorrect access-port VLAN assignment.
-- Incorrect router subinterface IP address for a VLAN.
-- Switch uplink not configured as a trunk.
-- Verification using VLAN tables, interface status, and before-and-after PC ping tests.
+Two-network switching and router-on-a-stick troubleshooting covering incorrect access VLAN assignment, incorrect router subinterface addressing, trunk configuration and PC ping verification.
+
+### 4. RIP, DHCP, PAT, DNS and SSH Troubleshooting
+
+[Open the services troubleshooting lab](./RIP,DHCP,PAT,DNS,SSH/README.md)
+
+Five service/access scenarios covering RIP passive-interface behavior, DHCP relay, PAT ACL selection, DHCP-provided DNS settings and SSH/VTY access.
 
 ## Troubleshooting approach
 
-The write-ups follow a consistent workflow:
+The write-ups follow:
 
 **Symptom → Evidence → Root Cause → Correction → Verification**
 
-The focus is on showing the actual diagnostic process and supporting conclusions with captured device output and connectivity tests, rather than listing configuration commands without context.
-
-More scenarios will be added as they are completed.
+Where an exact value is not legible in retained evidence, the guide says so rather than inventing an address or command parameter.
