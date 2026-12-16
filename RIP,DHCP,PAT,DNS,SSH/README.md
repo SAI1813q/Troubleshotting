@@ -46,14 +46,7 @@ A passive RIP interface can still receive routing updates, but it does not send 
 The relevant R1 interface was configured as passive under RIP, preventing R1 from advertising RIP updates through that interface.
 
 ### 🛠️ Correction
-Removed the passive-interface setting from the R1 inter-router interface:
-
-```cisco
-router rip
- no passive-interface <R1-inter-router-interface>
-```
-
-Use the exact interface shown in the R1 configuration screenshot; I have kept the interface as a placeholder here rather than guessing it.
+Removed the passive-interface setting from R1's interface facing the RIP neighbor(s). The retained screenshot does not provide a reliably readable interface identifier, so the exact interface name is not reproduced here. Before repeating this change, identify the neighbor-facing interface with `show ip interface brief` and confirm it against the topology.
 
 ### ✅ Verification
 Checked the routing information again after the correction to confirm that the missing RIP routes were being learned.
@@ -97,14 +90,7 @@ show running-config interface g0/0
 R2 G0/0 was missing the `ip helper-address` configuration. DHCP client discovery messages are broadcasts and need a relay on the gateway interface to reach a DHCP server on another network.
 
 ### 🛠️ Correction
-Configured the DHCP relay address on R2 G0/0:
-
-```cisco
-interface g0/0
- ip helper-address <DHCP-server-IP>
-```
-
-The helper-address IP is left as a placeholder rather than inventing an address; use the exact value visible in the configuration screenshot.
+Configured `ip helper-address` under R2 G0/0, using the DHCP server's reachable unicast address. The saved screenshot does not provide a reliably readable copy of that address, so it is intentionally not transcribed. Confirm the DHCP server address from its IP configuration before reproducing the command.
 
 
 ![R2 – helper-address configuration](./Photos/Screenshot%202026-11-16%20132020.png)
@@ -212,14 +198,13 @@ ping srv1
 The DHCP pool on R1 did not include the DNS server option.
 
 ### 🛠️ Correction
-Added the DNS server address to the relevant DHCP pool on R1:
+Added the DNS server option to the existing R1 DHCP pool that serves the affected client subnet. The configured DNS server address shown in the lab evidence is `30.0.0.100`:
 
 ```cisco
-ip dhcp pool <R1-DHCP-pool-name>
- dns-server 30.0.0.100
+dns-server 30.0.0.100
 ```
 
-The pool name is left as a placeholder because it should be copied exactly from the R1 configuration screenshot.
+This command is entered from the relevant DHCP pool configuration mode; the pool name is not repeated because it is not legible enough in the retained screenshot to transcribe confidently.
 
 
 ![R1 – adding the DNS server option](./Photos/Screenshot%202026-11-16%20133914.png)
@@ -262,24 +247,19 @@ show running-config | section line vty
 The VTY lines were configured with Telnet as the permitted transport, rather than SSH.
 
 ### 🛠️ Correction
-Changed the VTY transport setting to permit SSH:
+Changed the transport setting under R1's configured VTY lines to permit SSH:
 
 ```cisco
-line vty <VTY-line-range>
- transport input ssh
+transport input ssh
 ```
 
-The exact VTY line range is left as a placeholder; use the range shown in the R1 configuration screenshot.
+The command is entered from VTY line configuration mode. The saved screenshot does not provide a reliably readable line range, so no range is guessed here.
 
 
 ![R1 – corrected VTY transport setting](./Photos/Screenshot%202026-11-16%20134400.png)
 
 ### ✅ Verification
-Retried the SSH connection from PC1. This time the login succeeded and I reached the R1 command-line interface.
-
-```text
-ssh -l <username> <R1-management-IP>
-```
+Retried the SSH connection from PC1 using the local username configured on R1 and R1's reachable management IP address. The exact login name and destination address are not repeated because they cannot be transcribed confidently from the retained screenshot. The successful-login capture shows the session reaching the R1 command-line interface.
 
 
 ![PC1 – successful SSH login to R1](./Photos/Screenshot%202026-11-16%20134433.png)
